@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<form action="/save" method="post">
+
+	Roll no:
+    <input type="number" name="roll_no">
+
+    <br><br>
+	
+	Name:
+    <input type="text" name="name">
+
+    <br><br>
+
+    Email:
+    <input type="email" name="email">
+
+    <br><br>
+
+    Age:
+    <input type="number" name="age">
+
+    <br><br>
+
+    <button type="submit">Save</button>
+
+</form>
+
+<h2>Student List</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+		<th>Roll No</th>
+		<th>Name</th>
+        <th>Email</th>
+		<th>Age</th>
+    </tr>
+
+    <tr th:each="student : ${students}">
+        <td th:text="${student.id}"></td>
+		<td th:text="${student.roll_no}"></td>
+        <td th:text="${student.name}"></td>
+        <td th:text="${student.email}"></td>
+		<td th:text="${student.age}"></td>
+    </tr>
+
+</table>	
+
+</body>
+</html>
