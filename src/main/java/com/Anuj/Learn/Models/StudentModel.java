@@ -9,17 +9,17 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name="students")
 public class StudentModel {
-	
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
+
 	private Integer roll_no;
 	private String name;
 	private String email;
 	private Integer age;
-	
-	
+
+
 	public Long getId() {
 		return id;
 	}
@@ -50,5 +50,5 @@ public class StudentModel {
 	public void setAge(Integer age) {
 		this.age = age;
 	}
-	
+
 }

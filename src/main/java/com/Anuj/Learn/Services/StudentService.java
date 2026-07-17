@@ -10,18 +10,21 @@ import com.Anuj.Learn.Repository.StudentRepository;
 
 @Service
 public class StudentService {
-	
+
 	@Autowired
 	private StudentRepository studentrepository;
-	
+
 	public StudentModel saveStudent(StudentModel student){
-		
 		return studentrepository.save(student);
-		
 	}
 
 	public List<StudentModel> getAllstudents() {
-		// TODO Auto-generated method stub
 		return studentrepository.findAll();
 	}
+
+	public StudentModel getStudentById(Integer id) {
+		return studentrepository.findById(id).orElse(null);
+	}
+
+
 }

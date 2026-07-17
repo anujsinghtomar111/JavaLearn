@@ -2,25 +2,26 @@
 <html>
 <body>
 
-<form action="/save" method="post">
+<form th:action="@{/save}" method="post">
+    <input type="hidden" name="id" th:value="${student.id}">
 
-	Roll no:
-    <input type="number" name="roll_no">
+    Roll no:
+    <input type="number" name="roll_no" th:value="${student.roll_no}">
 
     <br><br>
-	
-	Name:
-    <input type="text" name="name">
+
+    Name:
+    <input type="text" name="name" th:value="${student.name}">
 
     <br><br>
 
     Email:
-    <input type="email" name="email">
+    <input type="email" name="email" th:value="${student.email}">
 
     <br><br>
 
     Age:
-    <input type="number" name="age">
+    <input type="number" name="age" th:value="${student.age}">
 
     <br><br>
 
@@ -33,21 +34,23 @@
 <table border="1">
     <tr>
         <th>ID</th>
-		<th>Roll No</th>
-		<th>Name</th>
+        <th>Roll No</th>
+        <th>Name</th>
         <th>Email</th>
-		<th>Age</th>
+        <th>Age</th>
+        <th>Action</th>
     </tr>
 
     <tr th:each="student : ${students}">
         <td th:text="${student.id}"></td>
-		<td th:text="${student.roll_no}"></td>
+        <td th:text="${student.roll_no}"></td>
         <td th:text="${student.name}"></td>
         <td th:text="${student.email}"></td>
-		<td th:text="${student.age}"></td>
+        <td th:text="${student.age}"></td>
+        <td><a th:href="@{/edit/{id}(id=${student.id})}">Edit</a></td>
     </tr>
 
-</table>	
+</table>
 
 </body>
 </html>
