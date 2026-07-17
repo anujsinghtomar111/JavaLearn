@@ -10,5 +10,10 @@ public class CommonController {
 	public String index() {
 		return "index";
 	}
+
+	@GetMapping("/teacher_form")
+	public String teacher_form() {
+		return "TeacherForm";
+	}
 	
 }
