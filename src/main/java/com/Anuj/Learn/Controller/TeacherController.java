@@ -42,6 +42,8 @@ public class TeacherController {
         if(teacherModel == null) return ResponseEntity.notFound().build();
 
         teacherModel.setName(teacherDetails.getName());
+        teacherModel.setExperience(teacherDetails.getExperience());
+        teacherModel.setGender(teacherModel.getGender());
         return ResponseEntity.ok(teacherService.saveOrUpdate(teacherModel));
     }
 
