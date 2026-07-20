@@ -43,7 +43,7 @@ public class TeacherController {
 
         teacherModel.setName(teacherDetails.getName());
         teacherModel.setExperience(teacherDetails.getExperience());
-        teacherModel.setGender(teacherModel.getGender());
+        teacherModel.setGender(teacherDetails.getGender());
         return ResponseEntity.ok(teacherService.saveOrUpdate(teacherModel));
     }
 
