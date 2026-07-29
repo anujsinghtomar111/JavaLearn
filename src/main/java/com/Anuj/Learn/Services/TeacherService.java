@@ -13,18 +13,15 @@ public class TeacherService {
     @Autowired
     private TeacherRepository teacherrepo;
 
-    public List<TeacherModel> getAllteachers(){
-        return teacherrepo.findAll();
-    }
-
-    public TeacherModel getTeachersByid(Long id){
-        return teacherrepo.findById(id).orElse(null);
-    }
-
     public TeacherModel saveOrUpdate(TeacherModel teacherModel){
         return  teacherrepo.save(teacherModel);
     }
-
+    public List<TeacherModel> getAllteachers(){
+        return teacherrepo.findAll();
+    }
+    public TeacherModel getTeachersByid(Long id){
+        return teacherrepo.findById(id).orElse(null);
+    }
     public void deleteData(Long id){
         teacherrepo.deleteById(id);
     }
